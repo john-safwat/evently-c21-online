@@ -1,0 +1,37 @@
+{
+  "@@locale": "en",
+  "appName": "Evently",
+  "personalizeYourExperience": "Personalize Your Experience",
+  "setupDescription": "Choose your preferred theme and language to get started with a comfortable, tailored experience that suits your style.",
+  "language": "Language",
+  "english": "English",
+  "arabic": "Arabic",
+  "theme": "Theme",
+  "letsStart": "Let's start",
+
+  "loginToYourAccount": "Login to your account",
+  "enterYourEmail": "Enter your email",
+  "enterYourPassword": "Enter your password",
+  "forgetPasswordQuestion": "Forget Password?",
+  "login": "Login",
+  "dontHaveAnAccount": "Don't have an account?",
+  "signup": "Signup",
+  "or": "Or",
+  "loginWithGoogle": "Login with Google",
+
+  "createYourAccount": "Create your account",
+  "enterYourName": "Enter your name",
+  "confirmYourPassword": "Confirm your password",
+  "signUp": "Sign up",
+  "alreadyHaveAnAccount": "Already have an account?",
+  "signUpWithGoogle": "Sign up with Google",
+
+  "forgetPassword": "Forget Password",
+  "resetPassword": "Reset password",
+
+  "enterValidEmail": "Enter a valid email",
+  "enterValidName": "Name must be at least 3 characters",
+  "passwordTooShort": "Password must be at least 8 characters",
+  "passwordWeak": "Password must include uppercase, lowercase, number, and special character",
+  "passwordsDoNotMatch": "Passwords do not match"
+}

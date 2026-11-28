@@ -1,0 +1,37 @@
+{
+  "@@locale": "ar",
+  "appName": "إيفنتلي",
+  "personalizeYourExperience": "خصص تجربتك",
+  "setupDescription": "اختر المظهر واللغة المفضلين لديك للبدء بتجربة مريحة ومخصصة تناسب ذوقك.",
+  "language": "اللغة",
+  "english": "الإنجليزية",
+  "arabic": "العربية",
+  "theme": "المظهر",
+  "letsStart": "لنبدأ",
+
+  "loginToYourAccount": "سجّل الدخول إلى حسابك",
+  "enterYourEmail": "أدخل بريدك الإلكتروني",
+  "enterYourPassword": "أدخل كلمة المرور",
+  "forgetPasswordQuestion": "هل نسيت كلمة المرور؟",
+  "login": "تسجيل الدخول",
+  "dontHaveAnAccount": "ليس لديك حساب؟",
+  "signup": "إنشاء حساب",
+  "or": "أو",
+  "loginWithGoogle": "تسجيل الدخول باستخدام جوجل",
+
+  "createYourAccount": "أنشئ حسابك",
+  "enterYourName": "أدخل اسمك",
+  "confirmYourPassword": "تأكيد كلمة المرور",
+  "signUp": "إنشاء حساب",
+  "alreadyHaveAnAccount": "لديك حساب بالفعل؟",
+  "signUpWithGoogle": "التسجيل باستخدام جوجل",
+
+  "forgetPassword": "نسيت كلمة المرور",
+  "resetPassword": "إعادة تعيين كلمة المرور",
+
+  "enterValidEmail": "أدخل بريداً إلكترونياً صالحاً",
+  "enterValidName": "يجب أن يتكون الاسم من 3 أحرف على الأقل",
+  "passwordTooShort": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل",
+  "passwordWeak": "يجب أن تحتوي كلمة المرور على حرف كبير وحرف صغير ورقم ورمز خاص",
+  "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين"
+}
