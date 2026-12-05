@@ -4,6 +4,7 @@ import 'package:evently_c21_online/core/routes/app_routes.dart';
 import 'package:evently_c21_online/core/theme/app_colors.dart';
 import 'package:evently_c21_online/core/theme/app_theme.dart';
 import 'package:evently_c21_online/firebase_options.dart';
+import 'package:evently_c21_online/ui/event_management/event_management_screen.dart';
 import 'package:evently_c21_online/ui/forget_password/forget_password_screen.dart';
 import 'package:evently_c21_online/ui/home/home_screen.dart';
 import 'package:evently_c21_online/ui/login/login_screen.dart';
@@ -48,6 +49,7 @@ class MyApp extends StatelessWidget {
             AppRoutes.register: (_) => RegisterScreen(),
             AppRoutes.forgetPassword: (_) => ForgetPasswordScreen(),
             AppRoutes.home: (_) => HomeScreen(),
+            AppRoutes.eventManagement: (_) => EventManagementScreen(),
           },
           initialRoute: AppRoutes.splash,
         ),

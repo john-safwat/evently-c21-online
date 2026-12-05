@@ -6,4 +6,5 @@ class AppRoutes {
   static const String register = "/register";
   static const String forgetPassword = "/forget_password";
   static const String home = "/home";
+  static const String eventManagement = "/event_management";
 }

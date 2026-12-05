@@ -60,4 +60,26 @@ class Validators {
     }
     return null;
   }
+
+  static String? validateEventTitle(String? input, BuildContext context) {
+    final trimmed = input?.trim();
+    if (trimmed == null || trimmed.isEmpty) {
+      return context.localizations.enterEventTitle;
+    }
+    if (trimmed.length < 3) {
+      return context.localizations.eventTitleTooShort;
+    }
+    return null;
+  }
+
+  static String? validateEventDescription(String? input, BuildContext context) {
+    final trimmed = input?.trim();
+    if (trimmed == null || trimmed.isEmpty) {
+      return context.localizations.enterEventDescription;
+    }
+    if (trimmed.length < 10) {
+      return context.localizations.eventDescriptionTooShort;
+    }
+    return null;
+  }
 }

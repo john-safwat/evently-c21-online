@@ -100,4 +100,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get welcomeBack => 'Welcome Back';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get favorite => 'Favorite';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get sport => 'Sport';
+
+  @override
+  String get birthday => 'Birthday';
+
+  @override
+  String get meeting => 'Meeting';
+
+  @override
+  String get exhibition => 'Exhibition';
+
+  @override
+  String get bookClub => 'Book club';
+
+  @override
+  String get addEvent => 'Add event';
+
+  @override
+  String get title => 'Title';
+
+  @override
+  String get eventTitle => 'Event Title';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get eventDescription => 'Event Description...';
+
+  @override
+  String get eventDate => 'Event Date';
+
+  @override
+  String get chooseDate => 'Choose date';
+
+  @override
+  String get eventTime => 'Event Time';
+
+  @override
+  String get chooseTime => 'Choose time';
+
+  @override
+  String get enterEventTitle => 'Please enter an event title';
+
+  @override
+  String get eventTitleTooShort => 'Event title must be at least 3 characters';
+
+  @override
+  String get enterEventDescription => 'Please enter an event description';
+
+  @override
+  String get eventDescriptionTooShort =>
+      'Event description must be at least 10 characters';
+
+  @override
+  String get pleaseChooseDate => 'Please choose an event date';
+
+  @override
+  String get pleaseChooseTime => 'Please choose an event time';
+
+  @override
+  String get eventAddedSuccessfully => 'Event added successfully';
+
+  @override
+  String get noEventsFound => 'No events found';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get error => 'Error';
+
+  @override
+  String get success => 'Success';
+
+  @override
+  String get loading => 'Loading ...';
 }

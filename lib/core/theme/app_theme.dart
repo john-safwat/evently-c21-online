@@ -7,22 +7,26 @@ class AppTheme {
   AppTheme(this.appColors);
 
   ThemeData get theme => ThemeData(
-    colorScheme: ColorScheme(
-      brightness: appColors.brightness,
-      primary: appColors.primary,
-      onPrimary: appColors.onPrimary,
-      secondary: appColors.secondary,
-      onSecondary: appColors.onSecondary,
-      error: appColors.error,
-      onError: appColors.onError,
-      surface: appColors.surface,
-      onSurface: appColors.onSurface,
-    ),
+    colorScheme: appColors.toColorScheme(),
     scaffoldBackgroundColor: appColors.surface,
     appBarTheme: AppBarThemeData(
       centerTitle: true,
       backgroundColor: Colors.transparent,
-      foregroundColor: appColors.primary,
+      foregroundColor: appColors.onSurface,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+    ),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: appColors.inputBackground,
+      selectedItemColor: appColors.primary,
+      unselectedItemColor: appColors.disable,
+      type: BottomNavigationBarType.fixed,
+      elevation: 8,
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: appColors.primary,
+      foregroundColor: appColors.onPrimary,
+      shape: const CircleBorder(),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(

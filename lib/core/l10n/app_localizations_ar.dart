@@ -100,4 +100,98 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get welcomeBack => 'مرحباً بعودتك';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get favorite => 'المفضلة';
+
+  @override
+  String get profile => 'الملف الشخصي';
+
+  @override
+  String get all => 'الكل';
+
+  @override
+  String get sport => 'رياضة';
+
+  @override
+  String get birthday => 'عيد ميلاد';
+
+  @override
+  String get meeting => 'اجتماع';
+
+  @override
+  String get exhibition => 'معرض';
+
+  @override
+  String get bookClub => 'نادي الكتاب';
+
+  @override
+  String get addEvent => 'إضافة حدث';
+
+  @override
+  String get title => 'العنوان';
+
+  @override
+  String get eventTitle => 'عنوان الحدث';
+
+  @override
+  String get description => 'الوصف';
+
+  @override
+  String get eventDescription => 'وصف الحدث...';
+
+  @override
+  String get eventDate => 'تاريخ الحدث';
+
+  @override
+  String get chooseDate => 'اختر التاريخ';
+
+  @override
+  String get eventTime => 'وقت الحدث';
+
+  @override
+  String get chooseTime => 'اختر الوقت';
+
+  @override
+  String get enterEventTitle => 'يرجى إدخال عنوان الحدث';
+
+  @override
+  String get eventTitleTooShort => 'يجب أن يكون عنوان الحدث 3 أحرف على الأقل';
+
+  @override
+  String get enterEventDescription => 'يرجى إدخال وصف الحدث';
+
+  @override
+  String get eventDescriptionTooShort =>
+      'يجب أن يكون وصف الحدث 10 أحرف على الأقل';
+
+  @override
+  String get pleaseChooseDate => 'يرجى اختيار تاريخ الحدث';
+
+  @override
+  String get pleaseChooseTime => 'يرجى اختيار وقت الحدث';
+
+  @override
+  String get eventAddedSuccessfully => 'تمت إضافة الحدث بنجاح';
+
+  @override
+  String get noEventsFound => 'لا توجد أحداث';
+
+  @override
+  String get ok => 'حسناً';
+
+  @override
+  String get error => 'خطأ';
+
+  @override
+  String get success => 'نجاح';
+
+  @override
+  String get loading => 'جاري التحميل ...';
 }

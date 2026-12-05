@@ -28,4 +28,11 @@ class AuthService {
   static bool isUserLoggedIn() {
     return FirebaseAuth.instance.currentUser != null;
   }
+
+  static String get userName => FirebaseAuth.instance.currentUser?.displayName??"";
+  static String get email => FirebaseAuth.instance.currentUser?.email??"";
+
+  static Future<void> logout()async{
+    await FirebaseAuth.instance.signOut();
+  }
 }
