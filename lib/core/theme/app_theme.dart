@@ -32,7 +32,7 @@ class AppTheme {
       style: FilledButton.styleFrom(
         backgroundColor: appColors.primary,
         foregroundColor: appColors.onPrimary,
-        textStyle: TextStyle(fontWeight: .bold, fontSize: 20),
+        textStyle: TextStyle(fontFamily: "Roboto", fontWeight: .bold, fontSize: 20),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         padding: EdgeInsets.all(16),
         minimumSize: Size(double.infinity, 56),
@@ -70,7 +70,7 @@ class AppTheme {
       style: FilledButton.styleFrom(
         backgroundColor: appColors.surface,
         foregroundColor: appColors.primary,
-        textStyle: TextStyle(fontWeight: .bold, fontSize: 20),
+        textStyle: TextStyle(fontFamily: "Roboto", fontWeight: .bold, fontSize: 20),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(width: 1, color: appColors.stroke),

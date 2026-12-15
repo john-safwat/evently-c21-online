@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -149,7 +146,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginToYourAccount.
   ///
   /// In en, this message translates to:
-  /// **'Login to your account'**
+  /// **'Log in to your account'**
   String get loginToYourAccount;
 
   /// No description provided for @enterYourEmail.
@@ -167,7 +164,7 @@ abstract class AppLocalizations {
   /// No description provided for @forgetPasswordQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Forget Password?'**
+  /// **'Forgot password?'**
   String get forgetPasswordQuestion;
 
   /// No description provided for @login.
@@ -185,7 +182,7 @@ abstract class AppLocalizations {
   /// No description provided for @signup.
   ///
   /// In en, this message translates to:
-  /// **'Signup'**
+  /// **'Sign up'**
   String get signup;
 
   /// No description provided for @or.
@@ -239,7 +236,7 @@ abstract class AppLocalizations {
   /// No description provided for @forgetPassword.
   ///
   /// In en, this message translates to:
-  /// **'Forget Password'**
+  /// **'Forgot password'**
   String get forgetPassword;
 
   /// No description provided for @resetPassword.
@@ -463,6 +460,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading ...'**
   String get loading;
+
+  /// No description provided for @editEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit event'**
+  String get editEvent;
+
+  /// No description provided for @saveEventChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveEventChanges;
+
+  /// No description provided for @eventUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved'**
+  String get eventUpdatedSuccessfully;
+
+  /// No description provided for @eventInPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date and time in the future.'**
+  String get eventInPast;
+
+  /// No description provided for @eventOwnerOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the event creator can edit this event.'**
+  String get eventOwnerOnly;
+
+  /// No description provided for @eventUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This event is no longer available.'**
+  String get eventUnavailable;
+
+  /// No description provided for @eventChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The event changed while you were editing. Reopen it to see the latest version.'**
+  String get eventChanged;
+
+  /// No description provided for @eventSignInRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to save changes.'**
+  String get eventSignInRequired;
+
+  /// No description provided for @eventSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the event. Check your connection and try again.'**
+  String get eventSaveFailed;
+
+  /// No description provided for @eventLikeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update your favorites. Try again.'**
+  String get eventLikeFailed;
+
+  /// No description provided for @eventListFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load events. Check your connection.'**
+  String get eventListFailed;
+
+  /// No description provided for @searchFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Search favorites'**
+  String get searchFavorites;
+
+  /// No description provided for @addToFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get addToFavorites;
+
+  /// No description provided for @removeFromFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get removeFromFavorites;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @invalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email and password and try again.'**
+  String get invalidCredentials;
+
+  /// No description provided for @authUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not complete your request. Please try again.'**
+  String get authUnavailable;
+
+  /// No description provided for @authNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get authNetworkError;
+
+  /// No description provided for @authRateLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a few minutes and try again.'**
+  String get authRateLimit;
+
+  /// No description provided for @accountDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is disabled. Please contact support.'**
+  String get accountDisabled;
+
+  /// No description provided for @emailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered. Try signing in.'**
+  String get emailInUse;
+
+  /// No description provided for @googleUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in is unavailable. Please use your email.'**
+  String get googleUnavailable;
+
+  /// No description provided for @popupBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow pop-ups to sign in with Google.'**
+  String get popupBlocked;
+
+  /// No description provided for @resetEmailSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If this email is registered, you’ll receive a password reset link.'**
+  String get resetEmailSent;
+
+  /// No description provided for @checkVerificationEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox for a verification link.'**
+  String get checkVerificationEmail;
+
+  /// No description provided for @profileIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was created, but profile setup did not finish.'**
+  String get profileIncomplete;
+
+  /// No description provided for @discoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find events that inspire you'**
+  String get discoverTitle;
+
+  /// No description provided for @discoverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore a new sport, celebrate a birthday or visit an exhibition. Choose a category to see what’s coming up.'**
+  String get discoverBody;
+
+  /// No description provided for @organizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your next event'**
+  String get organizeTitle;
+
+  /// No description provided for @organizeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a date and time, then add a description. If your plans change, use the pencil on your event to update the details.'**
+  String get organizeBody;
+
+  /// No description provided for @connectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your favorites close'**
+  String get connectTitle;
+
+  /// No description provided for @connectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on a book club or any other event you like. Find it later in Favorites, even when you switch categories.'**
+  String get connectBody;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get getStarted;
+
+  /// No description provided for @lightTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Light mode'**
+  String get lightTheme;
+
+  /// No description provided for @darkTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get darkTheme;
+
+  /// No description provided for @changeLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change language'**
+  String get changeLanguage;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get logout;
+
+  /// No description provided for @confirmLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of Evently?'**
+  String get confirmLogout;
 }
 
 class _AppLocalizationsDelegate

@@ -1,33 +1,45 @@
 import 'package:evently_c21_online/core/extensions/context_extension.dart';
 import 'package:evently_c21_online/core/extensions/widget_extension.dart';
 import 'package:evently_c21_online/core/provider/app_config_provider.dart';
-import 'package:evently_c21_online/core/utils/dialog_utils.dart';
 import 'package:evently_c21_online/core/utils/validators.dart';
 import 'package:evently_c21_online/data/firebase/events_firestore_service.dart';
 import 'package:evently_c21_online/data/models/category_model.dart';
 import 'package:evently_c21_online/data/models/event.dart';
 import 'package:evently_c21_online/ui/widgets/categories_tab_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 class EventManagementScreen extends StatefulWidget {
-  const EventManagementScreen({super.key});
+  const EventManagementScreen({super.key, this.event, this.onSave});
+
+  final Event? event;
+  final Future<void> Function(Event)? onSave;
 
   @override
   State<EventManagementScreen> createState() => _EventManagementScreenState();
 }
 
 class _EventManagementScreenState extends State<EventManagementScreen> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _titleController = TextEditingController();
-  final TextEditingController _descriptionController = TextEditingController();
-
-  CategoryModel _selectedCategory = CategoryModel.categories.first;
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _titleController;
+  late final TextEditingController _descriptionController;
+  late CategoryModel _selectedCategory;
   DateTime? _selectedDate;
   TimeOfDay? _selectedTime;
-  bool _showDateError = false;
-  bool _showTimeError = false;
+  bool _submitted = false;
+  bool _saving = false;
+  bool _past = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final event = widget.event;
+    _titleController = TextEditingController(text: event?.title);
+    _descriptionController = TextEditingController(text: event?.description);
+    _selectedCategory = CategoryModel.getById(event?.category);
+    _selectedDate = event?.date;
+    _selectedTime = event?.timeOfDay;
+  }
 
   @override
   void dispose() {
@@ -37,156 +49,241 @@ class _EventManagementScreenState extends State<EventManagementScreen> {
   }
 
   Future<void> _pickDate() async {
-    final now = DateTime.now();
-    final pickedDate = await showDatePicker(
+    final today = DateUtils.dateOnly(DateTime.now());
+    final selected = _selectedDate;
+    final initial = selected == null || selected.isBefore(today)
+        ? today
+        : selected;
+    final limit = DateTime(today.year + 5, today.month, today.day);
+    final picked = await showDatePicker(
       context: context,
-      initialDate: _selectedDate ?? now,
-      firstDate: now,
-      lastDate: DateTime(now.year + 5),
+      initialDate: initial,
+      firstDate: today,
+      lastDate: initial.isAfter(limit) ? initial : limit,
     );
-    if (pickedDate != null) {
-      setState(() {
-        _selectedDate = pickedDate;
-        _showDateError = false;
-      });
-    }
+    if (picked == null || !mounted) return;
+    setState(() {
+      _selectedDate = picked;
+      _past = false;
+    });
   }
 
   Future<void> _pickTime() async {
-    final pickedTime = await showTimePicker(
+    final picked = await showTimePicker(
       context: context,
       initialTime: _selectedTime ?? TimeOfDay.now(),
     );
-    if (pickedTime != null) {
-      setState(() {
-        _selectedTime = pickedTime;
-        _showTimeError = false;
+    if (picked == null || !mounted) return;
+    setState(() {
+      _selectedTime = picked;
+      _past = false;
+    });
+  }
+
+  Future<void> _save() async {
+    if (_saving) return;
+    FocusScope.of(context).unfocus();
+    final original = widget.event;
+    final draft = Event(
+      id: original?.id,
+      uid: original?.uid,
+      creatorId: original?.creatorId,
+      likes: original?.likes,
+      title: _titleController.text.trim(),
+      description: _descriptionController.text.trim(),
+      date: _selectedDate,
+      timeOfDay: _selectedTime,
+      category: _selectedCategory.id,
+    );
+    final start = draft.startsAt;
+    setState(() {
+      _submitted = true;
+      _past = start != null && !start.isAfter(DateTime.now());
+    });
+    if (!_formKey.currentState!.validate() || start == null || _past) return;
+
+    setState(() => _saving = true);
+    try {
+      final save = widget.onSave;
+      if (save != null) {
+        await save(draft);
+      } else if (original == null) {
+        await EventsFirestoreService.addEvent(draft);
+      } else {
+        await EventsFirestoreService.updateEvent(original, draft);
+      }
+      if (!mounted) return;
+      final text = context.localizations;
+      _notify(
+        original == null
+            ? text.eventAddedSuccessfully
+            : text.eventUpdatedSuccessfully,
+      );
+      Navigator.of(context).pop();
+    } catch (error) {
+      if (!mounted) return;
+      final text = context.localizations;
+      _notify(switch (error) {
+        EventSaveError.notOwner => text.eventOwnerOnly,
+        EventSaveError.missing => text.eventUnavailable,
+        EventSaveError.changed => text.eventChanged,
+        EventSaveError.past => text.eventInPast,
+        EventSaveError.signedOut => text.eventSignInRequired,
+        _ => text.eventSaveFailed,
       });
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
   }
 
-  Future<void> _onAddEventPressed() async {
-    final isFormValid = _formKey.currentState?.validate() ?? false;
-    final hasDate = _selectedDate != null;
-    final hasTime = _selectedTime != null;
-
-    setState(() {
-      _showDateError = !hasDate;
-      _showTimeError = !hasTime;
-    });
-
-    if (!isFormValid || !hasDate || !hasTime) {
-      return;
-    }
-
-    DialogUtils.showLoadingDialog(
-      context,
-      message: context.localizations.loading,
-    );
-
-    try {
-      final event = Event(
-        title: _titleController.text.trim(),
-        description: _descriptionController.text.trim(),
-        date: _selectedDate,
-        timeOfDay: _selectedTime,
-        category: _selectedCategory.id,
-      );
-
-      await EventsFirestoreService.addEvent(event);
-
-      if (!mounted) return;
-      DialogUtils.hideDialog(context);
-
-      await DialogUtils.showActionDialog(
-        context,
-        title: context.localizations.success,
-        message: context.localizations.eventAddedSuccessfully,
-        postActionTitle: context.localizations.ok,
-        postAction: () async {
-          if (mounted) {
-            Navigator.pop(context);
-          }
-        },
-      );
-    } catch (e) {
-      if (!mounted) return;
-      DialogUtils.hideDialog(context);
-
-      await DialogUtils.showActionDialog(
-        context,
-        title: context.localizations.error,
-        message: e.toString(),
-        postActionTitle: context.localizations.ok,
-      );
-    }
+  void _notify(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<AppConfigProvider>(context);
-
-    return Scaffold(
-      appBar: AppBar(
-        leading: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: InkWell(
-            onTap: () => Navigator.pop(context),
-            borderRadius: BorderRadius.circular(10),
-            child: Container(
-              decoration: BoxDecoration(
-                color: context.colors.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: context.colors.outline),
-              ),
-              child: Icon(
-                Icons.chevron_left,
-                color: context.colors.primary,
-              ),
+    final provider = context.watch<AppConfigProvider>();
+    final text = context.localizations;
+    final editing = widget.event != null;
+    final labels = MaterialLocalizations.of(context);
+    final labelStyle = context.bodyLarge?.copyWith(
+      color: context.colors.onSurface,
+      fontWeight: FontWeight.w500,
+    );
+    return PopScope(
+      canPop: !_saving,
+      child: Scaffold(
+        appBar: AppBar(
+          leading: BackButton(
+            color: context.colors.primary,
+            onPressed: () => Navigator.of(context).maybePop(),
+          ),
+          title: Text(
+            editing ? text.editEvent : text.addEvent,
+            style: context.titleSmall?.copyWith(
+              color: context.colors.onSurface,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ),
-        title: Text(
-          context.localizations.addEvent,
-          style: context.titleSmall?.copyWith(
-            color: context.colors.onSurface,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-      body: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                height: 200,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: context.colors.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: context.colors.outline),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Image.asset(
-                  _selectedCategory.getImage(provider.isDark),
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Center(
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 580),
+              child: Form(
+                key: _formKey,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  child: AbsorbPointer(
+                    absorbing: _saving,
                     child: Column(
-                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(
-                          _selectedCategory.icon,
-                          size: 48,
-                          color: context.colors.primary,
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: AspectRatio(
+                            aspectRatio: 2,
+                            child: Image.asset(
+                              _selectedCategory.getImage(provider.isDark),
+                              fit: BoxFit.cover,
+                              semanticLabel: _selectedCategory.getLocalizedName(
+                                context,
+                              ),
+                              errorBuilder: (_, _, _) => Icon(
+                                _selectedCategory.icon,
+                                size: 48,
+                                color: context.colors.primary,
+                              ),
+                            ),
+                          ),
                         ),
+                        16.verticalSpacing,
+                        CategoriesTabBar(
+                          categories: CategoryModel.categories,
+                          selectedCategory: _selectedCategory,
+                          onCategorySelected: (category) {
+                            setState(() => _selectedCategory = category);
+                          },
+                        ),
+                        16.verticalSpacing,
+                        Text(text.title, style: labelStyle),
                         8.verticalSpacing,
-                        Text(
-                          _selectedCategory.getLocalizedName(context),
-                          style: context.titleMedium?.copyWith(
-                            color: context.colors.primary,
+                        TextFormField(
+                          key: const Key('eventTitle'),
+                          controller: _titleController,
+                          textInputAction: TextInputAction.next,
+                          autovalidateMode: AutovalidateMode.onUserInteraction,
+                          validator: (input) =>
+                              Validators.validateEventTitle(input, context),
+                          decoration: InputDecoration(
+                            hintText: text.eventTitle,
+                          ),
+                        ),
+                        16.verticalSpacing,
+                        Text(text.description, style: labelStyle),
+                        8.verticalSpacing,
+                        TextFormField(
+                          key: const Key('eventDescription'),
+                          controller: _descriptionController,
+                          minLines: 4,
+                          maxLines: 7,
+                          autovalidateMode: AutovalidateMode.onUserInteraction,
+                          validator: (input) =>
+                              Validators.validateEventDescription(
+                                input,
+                                context,
+                              ),
+                          decoration: InputDecoration(
+                            hintText: text.eventDescription,
+                          ),
+                        ),
+                        16.verticalSpacing,
+                        _picker(
+                          icon: Icons.calendar_month_outlined,
+                          label: text.eventDate,
+                          value: _selectedDate == null
+                              ? text.chooseDate
+                              : labels.formatShortDate(_selectedDate!),
+                          onPressed: _pickDate,
+                          error: _submitted && _selectedDate == null
+                              ? text.pleaseChooseDate
+                              : null,
+                        ),
+                        _picker(
+                          icon: Icons.access_time,
+                          label: text.eventTime,
+                          value:
+                              _selectedTime?.format(context) ?? text.chooseTime,
+                          onPressed: _pickTime,
+                          error: _submitted && _selectedTime == null
+                              ? text.pleaseChooseTime
+                              : _past
+                              ? text.eventInPast
+                              : null,
+                        ),
+                        24.verticalSpacing,
+                        SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                            key: const Key('saveEvent'),
+                            onPressed: _saving ? null : _save,
+                            child: _saving
+                                ? SizedBox.square(
+                                    dimension: 23,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      semanticsLabel: text.loading,
+                                    ),
+                                  )
+                                : Text(
+                                    editing
+                                        ? text.saveEventChanges
+                                        : text.addEvent,
+                                  ),
                           ),
                         ),
                       ],
@@ -194,148 +291,57 @@ class _EventManagementScreenState extends State<EventManagementScreen> {
                   ),
                 ),
               ),
-              16.verticalSpacing,
-              CategoriesTabBar(
-                categories: CategoryModel.categories,
-                selectedCategory: _selectedCategory,
-                onCategorySelected: (category) {
-                  setState(() {
-                    _selectedCategory = category;
-                  });
-                },
-              ),
-              16.verticalSpacing,
-              Text(
-                context.localizations.title,
-                style: context.bodyLarge?.copyWith(
-                  color: context.colors.onSurface,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              8.verticalSpacing,
-              TextFormField(
-                controller: _titleController,
-                textInputAction: TextInputAction.next,
-                autovalidateMode: AutovalidateMode.onUserInteraction,
-                validator: (input) =>
-                    Validators.validateEventTitle(input, context),
-                decoration: InputDecoration(
-                  hintText: context.localizations.eventTitle,
-                ),
-              ),
-              16.verticalSpacing,
-              Text(
-                context.localizations.description,
-                style: context.bodyLarge?.copyWith(
-                  color: context.colors.onSurface,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              8.verticalSpacing,
-              TextFormField(
-                controller: _descriptionController,
-                maxLines: 5,
-                autovalidateMode: AutovalidateMode.onUserInteraction,
-                validator: (input) =>
-                    Validators.validateEventDescription(input, context),
-                decoration: InputDecoration(
-                  hintText: context.localizations.eventDescription,
-                ),
-              ),
-              16.verticalSpacing,
-              Row(
-                children: [
-                  Icon(
-                    Icons.calendar_month_outlined,
-                    color: context.colors.primary,
-                  ),
-                  8.horizontalSpacing,
-                  Text(
-                    context.localizations.eventDate,
-                    style: context.bodyLarge?.copyWith(
-                      color: context.colors.onSurface,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  const Spacer(),
-                  TextButton(
-                    onPressed: _pickDate,
-                    child: Text(
-                      _selectedDate != null
-                          ? DateFormat(
-                              'dd MMM yyyy',
-                              provider.locale,
-                            ).format(_selectedDate!)
-                          : context.localizations.chooseDate,
-                      style: context.bodyLarge?.copyWith(
-                        color: context.colors.primary,
-                        decoration: TextDecoration.underline,
-                        decorationColor: context.colors.primary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              if (_showDateError && _selectedDate == null)
-                Padding(
-                  padding: const EdgeInsets.only(left: 8, bottom: 4),
-                  child: Text(
-                    context.localizations.pleaseChooseDate,
-                    style: context.bodySmall?.copyWith(
-                      color: context.colors.error,
-                    ),
-                  ),
-                ),
-              Row(
-                children: [
-                  Icon(
-                    Icons.access_time,
-                    color: context.colors.primary,
-                  ),
-                  8.horizontalSpacing,
-                  Text(
-                    context.localizations.eventTime,
-                    style: context.bodyLarge?.copyWith(
-                      color: context.colors.onSurface,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  const Spacer(),
-                  TextButton(
-                    onPressed: _pickTime,
-                    child: Text(
-                      _selectedTime != null
-                          ? _selectedTime!.format(context)
-                          : context.localizations.chooseTime,
-                      style: context.bodyLarge?.copyWith(
-                        color: context.colors.primary,
-                        decoration: TextDecoration.underline,
-                        decorationColor: context.colors.primary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              if (_showTimeError && _selectedTime == null)
-                Padding(
-                  padding: const EdgeInsets.only(left: 8, bottom: 4),
-                  child: Text(
-                    context.localizations.pleaseChooseTime,
-                    style: context.bodySmall?.copyWith(
-                      color: context.colors.error,
-                    ),
-                  ),
-                ),
-              24.verticalSpacing,
-              FilledButton(
-                onPressed: _onAddEventPressed,
-                child: Text(context.localizations.addEvent),
-              ),
-              16.verticalSpacing,
-            ],
+            ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _picker({
+    required IconData icon,
+    required String label,
+    required String value,
+    required VoidCallback onPressed,
+    String? error,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(icon, color: context.colors.primary),
+            8.horizontalSpacing,
+            Expanded(
+              child: Text(
+                label,
+                style: context.bodyLarge?.copyWith(
+                  color: context.colors.onSurface,
+                ),
+              ),
+            ),
+            Flexible(
+              child: TextButton(
+                onPressed: onPressed,
+                child: Text(
+                  value,
+                  textAlign: TextAlign.end,
+                  style: context.bodyLarge?.copyWith(
+                    color: context.colors.primary,
+                    decoration: TextDecoration.underline,
+                    decorationColor: context.colors.primary,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        if (error != null)
+          Text(
+            error,
+            style: context.bodySmall?.copyWith(color: context.colors.error),
+          ),
+      ],
     );
   }
 }

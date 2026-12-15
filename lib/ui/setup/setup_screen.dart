@@ -1,6 +1,4 @@
 import 'package:evently_c21_online/core/extensions/context_extension.dart';
-import 'package:evently_c21_online/core/extensions/widget_extension.dart';
-import 'package:evently_c21_online/core/l10n/app_localizations.dart';
 import 'package:evently_c21_online/core/provider/app_config_provider.dart';
 import 'package:evently_c21_online/core/routes/app_routes.dart';
 import 'package:flutter/material.dart';
@@ -11,116 +9,85 @@ class SetupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppConfigProvider provider = Provider.of<AppConfigProvider>(context);
-    final AppLocalizations localizations = AppLocalizations.of(context)!;
-
+    final config = context.watch<AppConfigProvider>();
+    final text = context.localizations;
+    final mode = config.isDark ? 'dark' : 'light';
     return Scaffold(
-      body: Directionality(
-        textDirection: .ltr,
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              spacing: 8,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Image.asset(
-                    "assets/images/logo_${provider.isDark ? "dark" : "light"}.png",
-                    width: context.width * 0.4,
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Image.asset(
+                      'assets/images/logo_$mode.png',
+                      width: 154,
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: Image.asset(
-                    "assets/images/setup_${provider.isDark ? "dark" : "light"}.png",
-                    height: double.infinity,
+                  const SizedBox(height: 18),
+                  Image.asset(
+                    'assets/images/setup_$mode.png',
+                    height: (context.height * .34).clamp(138.0, 322.0),
+                    fit: BoxFit.contain,
                   ),
-                ),
-                Text(
-                  localizations.personalizeYourExperience,
-                  style: context.titleMedium,
-                ),
-                Text(
-                  localizations.setupDescription,
-                  style: context.bodyLarge,
-                ),
-                Row(
-                  children: [
-                    Text(localizations.language, style: context.labelMedium),
-                    const Spacer(),
-                    _selectionChip(
-                      isSelected: provider.isEnglish,
-                      context: context,
-                      onTap: () {
-                        provider.changeLanguage('en');
-                      },
-                      child: Text(
-                        localizations.english,
-                        style: context.labelMedium?.copyWith(
-                          color: provider.isEnglish
-                              ? Colors.white
-                              : context.colors.primary,
+                  const SizedBox(height: 16),
+                  Text(
+                    text.personalizeYourExperience,
+                    style: context.titleMedium?.copyWith(
+                      color: context.colors.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(text.setupDescription, style: context.bodyLarge),
+                  const SizedBox(height: 20),
+                  _option(
+                    context,
+                    text.language,
+                    SegmentedButton<String>(
+                      showSelectedIcon: false,
+                      segments: [
+                        ButtonSegment(value: 'en', label: Text(text.english)),
+                        ButtonSegment(value: 'ar', label: Text(text.arabic)),
+                      ],
+                      selected: {config.locale},
+                      onSelectionChanged: (s) => config.changeLanguage(s.first),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  _option(
+                    context,
+                    text.theme,
+                    SegmentedButton<ThemeMode>(
+                      showSelectedIcon: false,
+                      segments: [
+                        ButtonSegment(
+                          value: ThemeMode.light,
+                          icon: const Icon(Icons.light_mode_outlined),
+                          tooltip: text.lightTheme,
                         ),
-                      ),
-                    ),
-                    8.horizontalSpacing,
-                    _selectionChip(
-                      isSelected: !provider.isEnglish,
-                      context: context,
-                      onTap: () {
-                        provider.changeLanguage("ar");
-                      },
-                      child: Text(
-                        localizations.arabic,
-                        style: context.labelMedium?.copyWith(
-                          color: !provider.isEnglish
-                              ? Colors.white
-                              : context.colors.primary,
+                        ButtonSegment(
+                          value: ThemeMode.dark,
+                          icon: const Icon(Icons.dark_mode_outlined),
+                          tooltip: text.darkTheme,
                         ),
-                      ),
+                      ],
+                      selected: {config.themeMode},
+                      onSelectionChanged: (s) => config.changeTheme(s.first),
                     ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    Text(localizations.theme, style: context.labelMedium),
-                    const Spacer(),
-                    _selectionChip(
-                      isSelected: !provider.isDark,
-                      context: context,
-                      onTap: () {
-                        provider.changeTheme(ThemeMode.light);
-                      },
-                      child: Icon(
-                        Icons.light_mode,
-                        color: !provider.isDark
-                            ? Colors.white
-                            : context.colors.primary,
-                      ),
-                    ),
-                    8.horizontalSpacing,
-                    _selectionChip(
-                      isSelected: provider.isDark,
-                      onTap: () {
-                        provider.changeTheme(ThemeMode.dark);
-                      },
-                      context: context,
-                      child: Icon(
-                        Icons.dark_mode,
-                        color: provider.isDark
-                            ? Colors.white
-                            : context.colors.primary,
-                      ),
-                    ),
-                  ],
-                ),
-                FilledButton(
-                  onPressed: () {
-                    Navigator.pushReplacementNamed(context, AppRoutes.login);
-                  },
-                  child: Text(localizations.letsStart),
-                ),
-              ],
+                  ),
+                  const SizedBox(height: 24),
+                  FilledButton(
+                    key: const Key('startTour'),
+                    onPressed: () =>
+                        Navigator.pushNamed(context, AppRoutes.onboarding),
+                    child: Text(text.letsStart),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -128,24 +95,18 @@ class SetupScreen extends StatelessWidget {
     );
   }
 
-  Widget _selectionChip({
-    required Widget child,
-    required bool isSelected,
-    required VoidCallback onTap,
-    required BuildContext context,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? context.colors.primary : Colors.transparent,
-          border: Border.all(width: 1, color: context.colors.primary),
-          borderRadius: BorderRadius.circular(8),
+  Widget _option(BuildContext context, String label, Widget control) {
+    return Wrap(
+      spacing: 10,
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(
+          label,
+          style: context.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
         ),
-        child: child,
-      ),
+        control,
+      ],
     );
   }
 }

@@ -35,7 +35,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get letsStart => 'Let\'s start';
 
   @override
-  String get loginToYourAccount => 'Login to your account';
+  String get loginToYourAccount => 'Log in to your account';
 
   @override
   String get enterYourEmail => 'Enter your email';
@@ -44,7 +44,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterYourPassword => 'Enter your password';
 
   @override
-  String get forgetPasswordQuestion => 'Forget Password?';
+  String get forgetPasswordQuestion => 'Forgot password?';
 
   @override
   String get login => 'Login';
@@ -53,7 +53,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dontHaveAnAccount => 'Don\'t have an account?';
 
   @override
-  String get signup => 'Signup';
+  String get signup => 'Sign up';
 
   @override
   String get or => 'Or';
@@ -80,7 +80,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signUpWithGoogle => 'Sign up with Google';
 
   @override
-  String get forgetPassword => 'Forget Password';
+  String get forgetPassword => 'Forgot password';
 
   @override
   String get resetPassword => 'Reset password';
@@ -194,4 +194,140 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loading => 'Loading ...';
+
+  @override
+  String get editEvent => 'Edit event';
+
+  @override
+  String get saveEventChanges => 'Save changes';
+
+  @override
+  String get eventUpdatedSuccessfully => 'Changes saved';
+
+  @override
+  String get eventInPast => 'Choose a date and time in the future.';
+
+  @override
+  String get eventOwnerOnly => 'Only the event creator can edit this event.';
+
+  @override
+  String get eventUnavailable => 'This event is no longer available.';
+
+  @override
+  String get eventChanged =>
+      'The event changed while you were editing. Reopen it to see the latest version.';
+
+  @override
+  String get eventSignInRequired => 'Sign in again to save changes.';
+
+  @override
+  String get eventSaveFailed =>
+      'Could not save the event. Check your connection and try again.';
+
+  @override
+  String get eventLikeFailed => 'Could not update your favorites. Try again.';
+
+  @override
+  String get eventListFailed => 'Could not load events. Check your connection.';
+
+  @override
+  String get searchFavorites => 'Search favorites';
+
+  @override
+  String get addToFavorites => 'Add to favorites';
+
+  @override
+  String get removeFromFavorites => 'Remove from favorites';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get invalidCredentials =>
+      'Check your email and password and try again.';
+
+  @override
+  String get authUnavailable =>
+      'We could not complete your request. Please try again.';
+
+  @override
+  String get authNetworkError => 'Check your connection and try again.';
+
+  @override
+  String get authRateLimit =>
+      'Too many attempts. Please wait a few minutes and try again.';
+
+  @override
+  String get accountDisabled =>
+      'This account is disabled. Please contact support.';
+
+  @override
+  String get emailInUse => 'This email is already registered. Try signing in.';
+
+  @override
+  String get googleUnavailable =>
+      'Google sign-in is unavailable. Please use your email.';
+
+  @override
+  String get popupBlocked => 'Allow pop-ups to sign in with Google.';
+
+  @override
+  String get resetEmailSent =>
+      'If this email is registered, you’ll receive a password reset link.';
+
+  @override
+  String get checkVerificationEmail =>
+      'Check your inbox for a verification link.';
+
+  @override
+  String get profileIncomplete =>
+      'Your account was created, but profile setup did not finish.';
+
+  @override
+  String get discoverTitle => 'Find events that inspire you';
+
+  @override
+  String get discoverBody =>
+      'Explore a new sport, celebrate a birthday or visit an exhibition. Choose a category to see what’s coming up.';
+
+  @override
+  String get organizeTitle => 'Plan your next event';
+
+  @override
+  String get organizeBody =>
+      'Set a date and time, then add a description. If your plans change, use the pencil on your event to update the details.';
+
+  @override
+  String get connectTitle => 'Keep your favorites close';
+
+  @override
+  String get connectBody =>
+      'Tap the heart on a book club or any other event you like. Find it later in Favorites, even when you switch categories.';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get lightTheme => 'Light mode';
+
+  @override
+  String get darkTheme => 'Dark mode';
+
+  @override
+  String get changeLanguage => 'Change language';
+
+  @override
+  String get logout => 'Sign out';
+
+  @override
+  String get confirmLogout => 'Sign out of Evently?';
 }

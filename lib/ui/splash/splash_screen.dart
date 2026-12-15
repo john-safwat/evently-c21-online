@@ -16,10 +16,15 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     Future.delayed(const Duration(seconds: 3), () {
+      if (!mounted) return;
       if (AuthService.isUserLoggedIn()) {
         Navigator.pushReplacementNamed(context, AppRoutes.home);
       } else {
-        Navigator.pushReplacementNamed(context, AppRoutes.setup);
+        final done = context.read<AppConfigProvider>().tourCompleted;
+        Navigator.pushReplacementNamed(
+          context,
+          done ? AppRoutes.login : AppRoutes.setup,
+        );
       }
     });
   }

@@ -13,39 +13,41 @@ import 'package:evently_c21_online/ui/setup/setup_screen.dart';
 import 'package:evently_c21_online/ui/splash/splash_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:evently_c21_online/ui/onboarding/onboarding_screen.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  runApp(const MyApp());
+  final preferences = await SharedPreferences.getInstance();
+  runApp(MyApp(preferences: preferences));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, this.preferences});
+  final SharedPreferences? preferences;
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<AppConfigProvider>(
-      create: (context) => AppConfigProvider(),
+      create: (context) => AppConfigProvider(preferences),
       child: Consumer<AppConfigProvider>(
         builder: (context, provider, _) => MaterialApp(
-          title: 'Flutter Demo',
+          title: 'Evently',
+          debugShowCheckedModeBanner: false,
           themeMode: provider.themeMode,
           theme: AppTheme(LightColors()).theme,
           darkTheme: AppTheme(DarkColors()).theme,
-          localizationsDelegates: [
-            AppLocalizations.delegate,
-            ...GlobalMaterialLocalizations.delegates,
-          ],
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
           locale: Locale(provider.locale),
           supportedLocales: AppLocalizations.supportedLocales,
           routes: {
             AppRoutes.splash: (_) => SplashScreen(),
             AppRoutes.setup: (_) => SetupScreen(),
-            AppRoutes.login: (_) => LoginScreen(),
+            AppRoutes.onboarding: (_) => const OnboardingScreen(),
+            AppRoutes.login: (_) => const LoginScreen(),
             AppRoutes.register: (_) => RegisterScreen(),
             AppRoutes.forgetPassword: (_) => ForgetPasswordScreen(),
             AppRoutes.home: (_) => HomeScreen(),
