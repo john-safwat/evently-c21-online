@@ -1,3 +1,4 @@
+import 'package:evently_c21_online/core/extensions/context_extension.dart';
 import 'package:evently_c21_online/core/provider/app_config_provider.dart';
 import 'package:evently_c21_online/core/routes/app_routes.dart';
 import 'package:evently_c21_online/core/utils/dialog_utils.dart';
@@ -47,9 +48,11 @@ class ProfileTab extends StatelessWidget {
             child: Row(
               mainAxisAlignment: .spaceBetween,
               children: [
-                Text(
-                  "Dark Mode",
-                  style: Theme.of(context).textTheme.labelLarge,
+                Expanded(
+                  child: Text(
+                    context.localizations.darkTheme,
+                    style: context.labelMedium,
+                  ),
                 ),
                 Switch(
                   value: provider.isDark,
@@ -75,9 +78,11 @@ class ProfileTab extends StatelessWidget {
             child: Row(
               mainAxisAlignment: .spaceBetween,
               children: [
-                Text(
-                  "Change Language",
-                  style: Theme.of(context).textTheme.labelLarge,
+                Expanded(
+                  child: Text(
+                    context.localizations.changeLanguage,
+                    style: context.labelMedium,
+                  ),
                 ),
                 Switch(
                   value: provider.isEnglish,
@@ -96,12 +101,14 @@ class ProfileTab extends StatelessWidget {
             onTap: () {
               DialogUtils.showActionDialog(
                 context,
-                title: "Logout",
-                message: "Are you sure you want to logout ?",
-                postActionTitle: "Logout",
-                negativeActionTitle: "Cancel",
+                title: context.localizations.logout,
+                message: context.localizations.confirmLogout,
+                postActionTitle: context.localizations.logout,
+                negativeActionTitle: MaterialLocalizations.of(context)
+                    .cancelButtonLabel,
                 postAction: () async {
                   await AuthService.logout();
+                  if (!context.mounted) return;
                   Navigator.pushReplacementNamed(context, AppRoutes.login);
                 },
               );
@@ -117,7 +124,10 @@ class ProfileTab extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: .spaceBetween,
                 children: [
-                  Text("Logout", style: Theme.of(context).textTheme.labelLarge),
+                  Text(
+                    context.localizations.logout,
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
                   Icon(Icons.logout, color: provider.appColors.error),
                 ],
               ),

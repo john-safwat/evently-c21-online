@@ -194,4 +194,137 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loading => 'جاري التحميل ...';
+
+  @override
+  String get editEvent => 'تعديل الحدث';
+
+  @override
+  String get saveEventChanges => 'حفظ التعديلات';
+
+  @override
+  String get eventUpdatedSuccessfully => 'تم حفظ التعديلات';
+
+  @override
+  String get eventInPast => 'اختر تاريخًا ووقتًا في المستقبل.';
+
+  @override
+  String get eventOwnerOnly => 'يمكن لمنشئ الحدث فقط تعديله.';
+
+  @override
+  String get eventUnavailable => 'لم يعد هذا الحدث متاحًا.';
+
+  @override
+  String get eventChanged =>
+      'تغيّرت بيانات الحدث أثناء التعديل. افتحه من جديد لمراجعة آخر نسخة.';
+
+  @override
+  String get eventSignInRequired => 'سجّل الدخول مرة أخرى لحفظ التعديلات.';
+
+  @override
+  String get eventSaveFailed =>
+      'تعذّر حفظ الحدث. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get eventLikeFailed => 'تعذّر تحديث المفضلة. حاول مرة أخرى.';
+
+  @override
+  String get eventListFailed => 'تعذّر تحميل الأحداث. تحقّق من اتصالك.';
+
+  @override
+  String get searchFavorites => 'ابحث في المفضلة';
+
+  @override
+  String get addToFavorites => 'إضافة إلى المفضلة';
+
+  @override
+  String get removeFromFavorites => 'إزالة من المفضلة';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get invalidCredentials =>
+      'راجع البريد الإلكتروني وكلمة المرور وحاول مرة أخرى.';
+
+  @override
+  String get authUnavailable => 'تعذّر إتمام الطلب. حاول مرة أخرى.';
+
+  @override
+  String get authNetworkError => 'تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get authRateLimit =>
+      'محاولات كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى.';
+
+  @override
+  String get accountDisabled => 'هذا الحساب معطّل. تواصل مع الدعم.';
+
+  @override
+  String get emailInUse => 'هذا البريد مسجّل بالفعل. جرّب تسجيل الدخول.';
+
+  @override
+  String get googleUnavailable =>
+      'تسجيل الدخول بحساب جوجل غير متاح. استخدم بريدك الإلكتروني.';
+
+  @override
+  String get popupBlocked => 'اسمح بالنوافذ المنبثقة لتسجيل الدخول بحساب جوجل.';
+
+  @override
+  String get resetEmailSent =>
+      'إذا كان البريد مسجّلًا، ستتلقى رابطًا لإعادة تعيين كلمة المرور.';
+
+  @override
+  String get checkVerificationEmail => 'راجع بريدك الإلكتروني لتأكيد حسابك.';
+
+  @override
+  String get profileIncomplete =>
+      'تم إنشاء حسابك، وتعذّر إكمال إعداد الملف الشخصي.';
+
+  @override
+  String get discoverTitle => 'اكتشف فعاليات تهمّك';
+
+  @override
+  String get discoverBody =>
+      'جرّب رياضة جديدة أو احتفل بعيد ميلاد أو زُر معرضًا. اختر فئة لتعرف مواعيد الفعاليات القادمة.';
+
+  @override
+  String get organizeTitle => 'خطّط لفعاليتك القادمة';
+
+  @override
+  String get organizeBody =>
+      'حدّد اليوم والساعة وأضف وصفًا للفعالية. لو تغيّرت خططك، اضغط على القلم في بطاقة فعاليتك لتعديل التفاصيل.';
+
+  @override
+  String get connectTitle => 'ارجع لفعالياتك المفضّلة بسهولة';
+
+  @override
+  String get connectBody =>
+      'اضغط على القلب بجوار نادي الكتاب أو أي فعالية تعجبك. هتلاقيها في المفضلة حتى بعد تغيير الفئة.';
+
+  @override
+  String get skip => 'تخطّي';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get getStarted => 'ابدأ الآن';
+
+  @override
+  String get lightTheme => 'الوضع الفاتح';
+
+  @override
+  String get darkTheme => 'الوضع الداكن';
+
+  @override
+  String get changeLanguage => 'تغيير اللغة';
+
+  @override
+  String get logout => 'تسجيل الخروج';
+
+  @override
+  String get confirmLogout => 'هل تريد تسجيل الخروج من إيفنتلي؟';
 }

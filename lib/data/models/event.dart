@@ -1,18 +1,16 @@
-import 'dart:math';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 class Event {
-  String? id;
-  String? uid;
-  String? creatorId;
-  String? title;
-  String? description;
-  DateTime? date;
-  TimeOfDay? timeOfDay;
-  String? category;
-  List<String> likes;
+  final String? id;
+  final String? uid;
+  final String? creatorId;
+  final String? title;
+  final String? description;
+  final DateTime? date;
+  final TimeOfDay? timeOfDay;
+  final String? category;
+  final List<String> likes;
 
   Event({
     this.id,
@@ -24,47 +22,59 @@ class Event {
     required this.timeOfDay,
     required this.category,
     List<String>? likes,
-  }) : likes = likes ?? [];
+  }) : likes = List.unmodifiable(likes ?? const <String>[]);
 
-  Map<String, dynamic> toFirestore() {
-    int datetime = DateTime(
-      date!.year,
-      date!.month,
-      date!.day,
-      timeOfDay!.hour,
-      timeOfDay!.minute,
-    ).millisecondsSinceEpoch;
-    return {
-      "id": id,
-      "uid": uid,
-      "creatorId": creatorId,
-      "title": title,
-      "description": description,
-      "dateTime": datetime,
-      "category": category,
-      "likes": likes,
-    };
+  bool canEdit(String? userId) =>
+      userId != null &&
+      userId.isNotEmpty &&
+      id != null &&
+      id!.isNotEmpty &&
+      userId == (creatorId ?? uid);
+
+  DateTime? get startsAt {
+    final day = date;
+    final time = timeOfDay;
+    if (day == null || time == null) return null;
+    return DateTime(day.year, day.month, day.day, time.hour, time.minute);
   }
+
+  // Likes and ownership can change independently of the event form.
+  Map<String, dynamic> get editableFields => {
+    'title': title,
+    'description': description,
+    'dateTime': startsAt?.millisecondsSinceEpoch,
+    'category': category,
+  };
+
+  Map<String, dynamic> toFirestore() => {
+    'id': id,
+    'uid': uid,
+    'creatorId': creatorId,
+    'likes': likes,
+    ...editableFields,
+  };
 
   factory Event.fromFirestore(
     DocumentSnapshot<Map<String, dynamic>> snapshot,
     SnapshotOptions? options,
   ) {
-    final document = snapshot.data();
-    int datetime = document?["dateTime"] ?? DateTime.now().millisecondsSinceEpoch;
-    DateTime date = DateTime.fromMillisecondsSinceEpoch(datetime);
-    TimeOfDay time = TimeOfDay(hour: date.hour, minute: date.minute);
-    var likes = (document?["likes"] as List<dynamic>? )??[];
+    final document = snapshot.data()!;
+    final timestamp = document['dateTime'];
+    final date = switch (timestamp) {
+      int ms => DateTime.fromMillisecondsSinceEpoch(ms),
+      Timestamp value => value.toDate(),
+      _ => null,
+    };
     return Event(
-      id: document?["id"] ?? snapshot.id,
-      uid: document?["uid"],
-      creatorId: document?["creatorId"] ?? document?["uid"],
-      title: document?["title"],
-      description: document?["description"],
+      id: snapshot.id,
+      uid: document['uid'],
+      creatorId: document['creatorId'] ?? document['uid'],
+      title: document['title'],
+      description: document['description'],
       date: date,
-      timeOfDay: time,
-      category: document?["category"],
-      likes: likes.map((e)=>e.toString()).toList(),
+      timeOfDay: date == null ? null : TimeOfDay.fromDateTime(date),
+      category: document['category'],
+      likes: (document['likes'] as List?)?.whereType<String>().toList(),
     );
   }
 }

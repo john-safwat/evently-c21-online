@@ -25,7 +25,7 @@ class CategoriesTabBar extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: padding ?? EdgeInsets.zero,
         itemCount: categories.length,
-        separatorBuilder: (_, __) => 10.horizontalSpacing,
+        separatorBuilder: (_, _) => 10.horizontalSpacing,
         itemBuilder: (context, index) {
           final category = categories[index];
           final isSelected = category.id == selectedCategory.id;

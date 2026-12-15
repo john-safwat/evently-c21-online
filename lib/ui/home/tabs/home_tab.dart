@@ -115,21 +115,28 @@ class _HomeTabState extends State<HomeTab> {
           16.verticalSpacing,
           Expanded(
             child: StreamBuilder<QuerySnapshot<Event>>(
-              stream: EventsFirestoreService.getAllEventStream(_selectedCategory),
+              stream: EventsFirestoreService.getAllEventStream(
+                _selectedCategory,
+              ),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == .waiting) {
                   return Center(child: CircularProgressIndicator());
                 } else if (snapshot.hasError) {
-                  return Center(child: Text(snapshot.error.toString()));
+                  return Center(
+                    child: Text(context.localizations.eventListFailed),
+                  );
                 } else {
                   var data =
                       snapshot.data?.docs.map((e) => e.data()).toList() ?? [];
                   if (data.isEmpty) {
-                    return Center(child: Text("No Events Available"));
+                    return Center(
+                      child: Text(context.localizations.noEventsFound),
+                    );
                   } else {
                     return ListView.separated(
                       padding: EdgeInsets.all(16),
-                      itemBuilder: (_, index) => EventCard(event: data[index]),
+                      itemBuilder: (_, index) =>
+                          EventCard(event: data[index], currentUid: user?.uid),
                       separatorBuilder: (_, _) => SizedBox(height: 16),
                       itemCount: data.length,
                     );

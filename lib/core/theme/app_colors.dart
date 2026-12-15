@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/material.dart';
 
 abstract class AppColors {
   // Core Material ColorScheme properties

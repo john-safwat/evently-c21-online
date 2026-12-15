@@ -1,11 +1,10 @@
-import 'dart:async';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:evently_c21_online/core/extensions/context_extension.dart';
+import 'package:evently_c21_online/data/firebase/events_firestore_service.dart';
+import 'package:evently_c21_online/data/models/event.dart';
 import 'package:evently_c21_online/ui/widgets/event_card.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-
-import '../../../data/firebase/events_firestore_service.dart';
-import '../../../data/models/event.dart';
 
 class FavoriteTab extends StatefulWidget {
   const FavoriteTab({super.key});
@@ -15,56 +14,57 @@ class FavoriteTab extends StatefulWidget {
 }
 
 class _FavoriteTabState extends State<FavoriteTab> {
-
-  String query = "";
-  Timer? timer ;
+  final _favorites = EventsFirestoreService.getFavoriteEventStream();
+  String _query = '';
 
   @override
   Widget build(BuildContext context) {
-    return  SafeArea(
+    final currentUid = FirebaseAuth.instance.currentUser?.uid;
+    return SafeArea(
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: TextFormField(
-              onChanged: (input){
-                if(timer != null) {
-                  timer?.cancel();
-                }
-                timer = Timer(Duration(milliseconds: 500), (){
-                  setState(() {
-                    query = input;
-                  });
-                });
+            padding: const EdgeInsets.all(16),
+            child: TextField(
+              onChanged: (input) {
+                setState(() => _query = input.trim().toLowerCase());
               },
               decoration: InputDecoration(
-                hint: Text("search for events .."),
-                prefixIcon: Icon(Icons.search)
+                hintText: context.localizations.searchFavorites,
+                prefixIcon: const Icon(Icons.search),
               ),
             ),
           ),
           Expanded(
             child: StreamBuilder<QuerySnapshot<Event>>(
-              stream: EventsFirestoreService.getFavoriteEventStream(query),
+              stream: _favorites,
               builder: (context, snapshot) {
-                if (snapshot.connectionState == .waiting) {
-                  return Center(child: CircularProgressIndicator());
-                } else if (snapshot.hasError) {
-                  return Center(child: Text(snapshot.error.toString()));
-                } else {
-                  var data =
-                      snapshot.data?.docs.map((e) => e.data()).toList() ?? [];
-                  if (data.isEmpty) {
-                    return Center(child: Text("No Events Available"));
-                  } else {
-                    return ListView.separated(
-                      padding: EdgeInsets.all(16),
-                      itemBuilder: (_, index) => EventCard(event: data[index]),
-                      separatorBuilder: (_, _) => SizedBox(height: 16),
-                      itemCount: data.length,
-                    );
-                  }
+                if (snapshot.hasError) {
+                  return Center(
+                    child: Text(context.localizations.eventListFailed),
+                  );
                 }
+                if (!snapshot.hasData) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                final data = snapshot.data!.docs
+                    .map((doc) => doc.data())
+                    .where(
+                      (e) => (e.title ?? '').toLowerCase().contains(_query),
+                    )
+                    .toList();
+                if (data.isEmpty) {
+                  return Center(
+                    child: Text(context.localizations.noEventsFound),
+                  );
+                }
+                return ListView.separated(
+                  padding: const EdgeInsets.all(16),
+                  itemBuilder: (_, index) =>
+                      EventCard(event: data[index], currentUid: currentUid),
+                  separatorBuilder: (_, _) => const SizedBox(height: 16),
+                  itemCount: data.length,
+                );
               },
             ),
           ),
