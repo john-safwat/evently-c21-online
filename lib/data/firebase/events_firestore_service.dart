@@ -50,6 +50,18 @@ class EventsFirestoreService {
         .snapshots();
   }
 
+  static Future<void> updateEvent(Event event) async {
+    await _getEventsCollection().doc(event.id).update(event.toFirestore());
+  }
+
+  static Future<void> deleteEvent(String eventId) async {
+    await _getEventsCollection().doc(eventId).delete();
+  }
+
+  static Stream<DocumentSnapshot<Event>> getEventStream(String eventId) {
+    return _getEventsCollection().doc(eventId).snapshots();
+  }
+
   static Future<void> toggleEventLike(Event event) async {
     var uid = FirebaseAuth.instance.currentUser?.uid;
     if (event.likes.contains(uid)) {

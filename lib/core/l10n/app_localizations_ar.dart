@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -194,4 +193,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loading => 'جاري التحميل ...';
+
+  @override
+  String get skip => 'تخطي';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get getStarted => 'ابدأ الآن';
+
+  @override
+  String get onboarding1Title => 'اكتشف فعاليات تلهمك';
+
+  @override
+  String get onboarding1Description =>
+      'انطلق في عالم من الفعاليات المصممة لتناسب اهتماماتك. سواء كنت تحب الموسيقى الحية أو ورش الفن أو التواصل المهني أو مجرد اكتشاف تجارب جديدة، لدينا ما يناسب الجميع. ستساعدك توصياتنا المختارة على الاستكشاف والتواصل والاستفادة من كل فرصة من حولك.';
+
+  @override
+  String get onboarding2Title => 'تخطيط الفعاليات بكل سهولة';
+
+  @override
+  String get onboarding2Description =>
+      'تخلّص من عناء تنظيم الفعاليات مع أدوات التخطيط الشاملة لدينا. من إرسال الدعوات وإدارة الردود إلى جدولة التذكيرات وتنسيق التفاصيل، نحن نتكفل بكل شيء. خطط بسهولة وركّز على ما يهم – صناعة تجربة لا تُنسى لك ولضيوفك.';
+
+  @override
+  String get onboarding3Title => 'تواصل مع أصدقائك وشارك اللحظات';
+
+  @override
+  String get onboarding3Description =>
+      'اجعل كل فعالية لا تُنسى بمشاركة التجربة مع الآخرين. تتيح لك منصتنا دعوة الأصدقاء وإبقاء الجميع على اطلاع والاحتفال باللحظات معاً. التقط الحماس وشاركه مع شبكتك لتعيش أجمل اللحظات من جديد وتحتفظ بالذكريات.';
+
+  @override
+  String get eventDetails => 'تفاصيل الحدث';
+
+  @override
+  String get editEvent => 'تعديل الحدث';
+
+  @override
+  String get updateEvent => 'تحديث الحدث';
+
+  @override
+  String get eventUpdatedSuccessfully => 'تم تحديث الحدث بنجاح';
+
+  @override
+  String get deleteEvent => 'حذف الحدث';
+
+  @override
+  String get deleteEventConfirmation => 'هل أنت متأكد أنك تريد حذف هذا الحدث؟';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get eventDeletedSuccessfully => 'تم حذف الحدث بنجاح';
 }

@@ -8,7 +8,6 @@
   "arabic": "Arabic",
   "theme": "Theme",
   "letsStart": "Let's start",
-
   "loginToYourAccount": "Login to your account",
   "enterYourEmail": "Enter your email",
   "enterYourPassword": "Enter your password",
@@ -18,23 +17,19 @@
   "signup": "Signup",
   "or": "Or",
   "loginWithGoogle": "Login with Google",
-
   "createYourAccount": "Create your account",
   "enterYourName": "Enter your name",
   "confirmYourPassword": "Confirm your password",
   "signUp": "Sign up",
   "alreadyHaveAnAccount": "Already have an account?",
   "signUpWithGoogle": "Sign up with Google",
-
   "forgetPassword": "Forget Password",
   "resetPassword": "Reset password",
-
   "enterValidEmail": "Enter a valid email",
   "enterValidName": "Name must be at least 3 characters",
   "passwordTooShort": "Password must be at least 8 characters",
   "passwordWeak": "Password must include uppercase, lowercase, number, and special character",
   "passwordsDoNotMatch": "Passwords do not match",
-
   "welcomeBack": "Welcome Back",
   "home": "Home",
   "favorite": "Favorite",
@@ -45,7 +40,6 @@
   "meeting": "Meeting",
   "exhibition": "Exhibition",
   "bookClub": "Book club",
-
   "addEvent": "Add event",
   "title": "Title",
   "eventTitle": "Event Title",
@@ -66,5 +60,23 @@
   "ok": "OK",
   "error": "Error",
   "success": "Success",
-  "loading": "Loading ..."
+  "loading": "Loading ...",
+  "skip": "Skip",
+  "next": "Next",
+  "getStarted": "Get started",
+  "onboarding1Title": "Find Events That Inspire You",
+  "onboarding1Description": "Dive into a world of events crafted to fit your unique interests. Whether you're into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.",
+  "onboarding2Title": "Effortless Event Planning",
+  "onboarding2Description": "Take the hassle out of organizing events with our all-in-one planning tools. From setting up invites and managing RSVPs to scheduling reminders and coordinating details, we've got you covered. Plan with ease and focus on what matters – creating an unforgettable experience for you and your guests.",
+  "onboarding3Title": "Connect with Friends & Share Moments",
+  "onboarding3Description": "Make every event memorable by sharing the experience with others. Our platform lets you invite friends, keep everyone in the loop, and celebrate moments together. Capture and share the excitement with your network, so you can relive the highlights and cherish the memories.",
+  "eventDetails": "Event details",
+  "editEvent": "Edit event",
+  "updateEvent": "Update event",
+  "eventUpdatedSuccessfully": "Event updated successfully",
+  "deleteEvent": "Delete event",
+  "deleteEventConfirmation": "Are you sure you want to delete this event?",
+  "delete": "Delete",
+  "cancel": "Cancel",
+  "eventDeletedSuccessfully": "Event deleted successfully"
 }

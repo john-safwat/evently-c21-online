@@ -116,7 +116,7 @@ class SetupScreen extends StatelessWidget {
                 ),
                 FilledButton(
                   onPressed: () {
-                    Navigator.pushReplacementNamed(context, AppRoutes.login);
+                    Navigator.pushReplacementNamed(context, AppRoutes.onboarding);
                   },
                   child: Text(localizations.letsStart),
                 ),

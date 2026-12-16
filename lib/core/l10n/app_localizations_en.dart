@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -194,4 +193,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loading => 'Loading ...';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get onboarding1Title => 'Find Events That Inspire You';
+
+  @override
+  String get onboarding1Description =>
+      'Dive into a world of events crafted to fit your unique interests. Whether you\'re into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.';
+
+  @override
+  String get onboarding2Title => 'Effortless Event Planning';
+
+  @override
+  String get onboarding2Description =>
+      'Take the hassle out of organizing events with our all-in-one planning tools. From setting up invites and managing RSVPs to scheduling reminders and coordinating details, we\'ve got you covered. Plan with ease and focus on what matters – creating an unforgettable experience for you and your guests.';
+
+  @override
+  String get onboarding3Title => 'Connect with Friends & Share Moments';
+
+  @override
+  String get onboarding3Description =>
+      'Make every event memorable by sharing the experience with others. Our platform lets you invite friends, keep everyone in the loop, and celebrate moments together. Capture and share the excitement with your network, so you can relive the highlights and cherish the memories.';
+
+  @override
+  String get eventDetails => 'Event details';
+
+  @override
+  String get editEvent => 'Edit event';
+
+  @override
+  String get updateEvent => 'Update event';
+
+  @override
+  String get eventUpdatedSuccessfully => 'Event updated successfully';
+
+  @override
+  String get deleteEvent => 'Delete event';
+
+  @override
+  String get deleteEventConfirmation =>
+      'Are you sure you want to delete this event?';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get eventDeletedSuccessfully => 'Event deleted successfully';
 }

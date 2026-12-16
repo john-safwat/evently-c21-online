@@ -180,7 +180,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 16.verticalSpacing,
                 OutlinedButton(
                   onPressed: () {
-                    // todo login with google
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
