@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:evently_c21_online/core/extensions/context_extension.dart';
 import 'package:evently_c21_online/core/extensions/widget_extension.dart';
 import 'package:evently_c21_online/core/provider/app_config_provider.dart';
+import 'package:evently_c21_online/core/routes/app_routes.dart';
 import 'package:evently_c21_online/data/firebase/events_firestore_service.dart';
 import 'package:evently_c21_online/data/models/category_model.dart';
 import 'package:evently_c21_online/data/models/event.dart';
@@ -28,7 +29,13 @@ class EventCard extends StatelessWidget {
         : '';
 
     return InkWell(
-      onTap: onTap,
+      onTap:
+          onTap ??
+          () => Navigator.pushNamed(
+            context,
+            AppRoutes.eventDetails,
+            arguments: event,
+          ),
       borderRadius: BorderRadius.circular(16),
       child: Container(
         height: 200,

@@ -29,6 +29,28 @@ class _EventManagementScreenState extends State<EventManagementScreen> {
   bool _showDateError = false;
   bool _showTimeError = false;
 
+  // if an event is sent as an argument the screen works in edit mode
+  Event? _editingEvent;
+  bool _isInitialized = false;
+
+  bool get _isEditMode => _editingEvent != null;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_isInitialized) return;
+    _isInitialized = true;
+    final args = ModalRoute.of(context)?.settings.arguments;
+    if (args is Event) {
+      _editingEvent = args;
+      _titleController.text = args.title ?? '';
+      _descriptionController.text = args.description ?? '';
+      _selectedCategory = CategoryModel.getById(args.category);
+      _selectedDate = args.date;
+      _selectedTime = args.timeOfDay;
+    }
+  }
+
   @override
   void dispose() {
     _titleController.dispose();
@@ -41,7 +63,9 @@ class _EventManagementScreenState extends State<EventManagementScreen> {
     final pickedDate = await showDatePicker(
       context: context,
       initialDate: _selectedDate ?? now,
-      firstDate: now,
+      firstDate: _selectedDate != null && _selectedDate!.isBefore(now)
+          ? _selectedDate!
+          : now,
       lastDate: DateTime(now.year + 5),
     );
     if (pickedDate != null) {
@@ -86,6 +110,10 @@ class _EventManagementScreenState extends State<EventManagementScreen> {
 
     try {
       final event = Event(
+        id: _editingEvent?.id,
+        uid: _editingEvent?.uid,
+        creatorId: _editingEvent?.creatorId,
+        likes: _editingEvent?.likes,
         title: _titleController.text.trim(),
         description: _descriptionController.text.trim(),
         date: _selectedDate,
@@ -93,7 +121,11 @@ class _EventManagementScreenState extends State<EventManagementScreen> {
         category: _selectedCategory.id,
       );
 
-      await EventsFirestoreService.addEvent(event);
+      if (_isEditMode) {
+        await EventsFirestoreService.updateEvent(event);
+      } else {
+        await EventsFirestoreService.addEvent(event);
+      }
 
       if (!mounted) return;
       DialogUtils.hideDialog(context);
@@ -101,7 +133,9 @@ class _EventManagementScreenState extends State<EventManagementScreen> {
       await DialogUtils.showActionDialog(
         context,
         title: context.localizations.success,
-        message: context.localizations.eventAddedSuccessfully,
+        message: _isEditMode
+            ? context.localizations.eventUpdatedSuccessfully
+            : context.localizations.eventAddedSuccessfully,
         postActionTitle: context.localizations.ok,
         postAction: () async {
           if (mounted) {
@@ -147,7 +181,9 @@ class _EventManagementScreenState extends State<EventManagementScreen> {
           ),
         ),
         title: Text(
-          context.localizations.addEvent,
+          _isEditMode
+              ? context.localizations.editEvent
+              : context.localizations.addEvent,
           style: context.titleSmall?.copyWith(
             color: context.colors.onSurface,
             fontWeight: FontWeight.w600,
@@ -329,7 +365,11 @@ class _EventManagementScreenState extends State<EventManagementScreen> {
               24.verticalSpacing,
               FilledButton(
                 onPressed: _onAddEventPressed,
-                child: Text(context.localizations.addEvent),
+                child: Text(
+                  _isEditMode
+                      ? context.localizations.updateEvent
+                      : context.localizations.addEvent,
+                ),
               ),
               16.verticalSpacing,
             ],
